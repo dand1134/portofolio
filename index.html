@@ -19,24 +19,39 @@ a { color: #2563eb; font-weight: bold; }
     h1 { color: #2563eb; }
 body.gelap { background: #0f172a; color: #e2e8f0; }
 body.gelap h2 { background: #1e293b; }
+.kartu {
+  background: white;
+  padding: 16px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  margin-bottom: 12px;
+}
+body.gelap .kartu { background: #1e293b; }
   </style>
 </head>
 <body>
-<button id="tombol">Mode Gelap</button>
+<button id="tombol" style="display: block; margin-left: auto;">Mode Gelap</button>
 
 <script>
-  document.getElementById("tombol").addEventListener("click", function () {
-    document.body.classList.toggle("gelap");
+  const tombol = document.getElementById("tombol");
+  tombol.addEventListener("click", function () {
+    const gelap = document.body.classList.toggle("gelap");
+    tombol.textContent = gelap ? "Mode Terang" : "Mode Gelap";
   });
 </script>
-<img src="foto.jpeg" alt="Foto saya" width="150" height="150"
+<header style="text-align: center;">
+  <img src="foto.jpeg" alt="Foto saya" width="150" height="150"
        style="border-radius: 50%; object-fit: cover;">
   <h1>Halo, saya NURFA</h1>
   <p>Saya sedang belajar fullstack programming.</p>
+</header>
   <h2>Skill</h2>
   <ul><li>HTML</li><li>CSS</li></ul>
   <h2>Proyek</h2>
-  <p>Segera hadir.</p>
+<div class="kartu">
+  <h3>Website Portofolio</h3>
+  <p>Halaman profil dengan HTML dan CSS, online di GitHub Pages.</p>
+</div>
   <h2>Kontak</h2>
   <a href="mailto:emailkamu@contoh.com">Email saya</a>
 </body>
