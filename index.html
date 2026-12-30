@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portofolio Saya</title>
+  <style>
+body { background: #f1f5f9; color: #1e293b; line-height: 1.6; }
+h2 {
+  background: white;
+  padding: 10px 16px;
+  border-left: 4px solid #2563eb;
+  border-radius: 6px;
+}
+ul { display: flex; gap: 10px; flex-wrap: wrap; padding: 0; list-style: none; }
+li { background: #2563eb; color: white; padding: 6px 14px; border-radius: 20px; }
+a { color: #2563eb; font-weight: bold; }
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: auto; padding: 20px; }
+    h1 { color: #2563eb; }
+body.gelap { background: #0f172a; color: #e2e8f0; }
+body.gelap h2 { background: #1e293b; }
+  </style>
+</head>
+<body>
+<button id="tombol">Mode Gelap</button>
+
+<script>
+  document.getElementById("tombol").addEventListener("click", function () {
+    document.body.classList.toggle("gelap");
+  });
+</script>
+<img src="foto.jpeg" alt="Foto saya" width="150" height="150"
+       style="border-radius: 50%; object-fit: cover;">
+  <h1>Halo, saya NURFA</h1>
+  <p>Saya sedang belajar fullstack programming.</p>
+  <h2>Skill</h2>
+  <ul><li>HTML</li><li>CSS</li></ul>
+  <h2>Proyek</h2>
+  <p>Segera hadir.</p>
+  <h2>Kontak</h2>
+  <a href="mailto:emailkamu@contoh.com">Email saya</a>
+</body>
+</html>
