@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To-Do List</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 400px; margin: auto; padding: 20px; }
+    li { cursor: pointer; padding: 6px 0; }
+    .selesai { text-decoration: line-through; color: gray; }
+body { background: #f1f5f9; color: #1e293b; }
+h1 { color: #2563eb; text-align: center; }
+input { padding: 8px; width: 65%; border: 1px solid #94a3b8; border-radius: 6px; }
+button { padding: 8px 12px; border: none; border-radius: 6px; background: #2563eb; color: white; cursor: pointer; }
+ul { padding: 0; list-style: none; }
+li { display: flex; justify-content: space-between; align-items: center;
+     background: white; padding: 10px; margin-bottom: 8px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h1>To-Do List</h1>
+  <input id="tugas" placeholder="Tulis tugas...">
+  <button id="tambah">Tambah</button>
+  <ul id="daftar"></ul>
+  <p id="sisa"></p>
+  <a href="index.html">Kembali ke portofolio</a>
+
+<script>
+  const tugas = document.getElementById("tugas");
+  const daftar = document.getElementById("daftar");
+  let data = JSON.parse(localStorage.getItem("todo")) || [];
+
+  function simpan() {
+    localStorage.setItem("todo", JSON.stringify(data));
+  }
+
+  function tampilkan() {
+    daftar.innerHTML = "";
+    data.forEach(function (t, i) {
+      const item = document.createElement("li");
+
+      const teks = document.createElement("span");
+      teks.textContent = t.teks;
+      if (t.selesai) teks.classList.add("selesai");
+      teks.addEventListener("click", function () {
+        t.selesai = !t.selesai;
+        simpan();
+        tampilkan();
+      });
+
+      const hapus = document.createElement("button");
+      hapus.textContent = "Hapus";
+      hapus.style.marginLeft = "10px";
+      hapus.addEventListener("click", function () {
+        data.splice(i, 1);
+        simpan();
+        tampilkan();
+      });
+
+      item.appendChild(teks);
+      item.appendChild(hapus);
+      daftar.appendChild(item);
+    });
+        const belum = data.filter(function (t) { return !t.selesai; });
+    document.getElementById("sisa").textContent = "Sisa tugas: " + belum.length;
+  }
+
+  document.getElementById("tambah").addEventListener("click", function () {
+    if (tugas.value.trim() === "") return;
+    data.push({ teks: tugas.value, selesai: false });
+    tugas.value = "";
+    simpan();
+    tampilkan();
+  });
+
+  tugas.addEventListener("keydown", function (e) {
+  if (e.key === "Enter") document.getElementById("tambah").click();
+});
+  tampilkan();
+</script>
+</body>
+</html>
